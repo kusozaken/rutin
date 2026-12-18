@@ -1,0 +1,50 @@
+:root{--bg:#E8EDF1;--ink:#17232F;--mut:#4F6070;--line:rgba(23,35,47,.18);--fld:rgba(255,255,255,.55);
+--c0:#17232F;--c1:#F6E7A6;--c2:#BFE4D2;--c3:#D6CDF0;--c4:#BBD8F3;--c5:#F5CAD7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1720;--ink:#E8EEF3;--mut:#9DB0C0;--line:rgba(232,238,243,.22);--fld:rgba(0,0,0,.25);--c0:#E8EEF3;--c1:#4A4320;--c2:#1F4636;--c3:#3A3463;--c4:#1E3F5E;--c5:#5A2E40}}
+:root[data-theme="dark"]{--bg:#0F1720;--ink:#E8EEF3;--mut:#9DB0C0;--line:rgba(232,238,243,.22);--fld:rgba(0,0,0,.25);--c0:#E8EEF3;--c1:#4A4320;--c2:#1F4636;--c3:#3A3463;--c4:#1E3F5E;--c5:#5A2E40}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}
+.lg{flex:none;align-self:center;font-size:1.35rem;font-weight:800;margin-right:8px}
+nav a{flex:none;padding:9px 16px;border-radius:99px;color:var(--ink);text-decoration:none;font-weight:600;border:1.5px solid var(--line)}
+nav a[aria-current=page]{background:var(--c0);color:var(--bg);border-color:var(--c0)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:4px 16px 32px;display:grid;gap:14px;grid-template-columns:1fr;grid-auto-flow:dense}
+@media(min-width:620px){main{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:920px){main{grid-template-columns:repeat(4,1fr)}}
+.b{border-radius:28px;padding:22px;min-height:190px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.b h2{margin:0;font-size:1.3rem;font-weight:800}
+.hi{background:var(--c0);color:var(--bg)}
+.hi h1{margin:0;font-size:clamp(2rem,5vw,3rem);line-height:1.05;font-weight:800}
+.hi p{margin:0;opacity:.8}
+.t{background:var(--c1)}.h{background:var(--c2)}.f{background:var(--c3)}.n{background:var(--c4)}.g{background:var(--c5)}
+@media(min-width:620px){.hi,.h,.g{grid-column:span 2}.t{grid-row:span 2}}
+@media(min-width:920px){.t{grid-column:span 2}}
+body[data-view]:not([data-view=inicio]) .b{grid-column:1/-1;grid-row:auto}
+form{display:flex;gap:8px}
+input[type=text],textarea{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--fld);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+textarea{width:100%;flex:1;min-height:150px;resize:vertical}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--fld);border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.it{display:flex;align-items:center;gap:10px;background:var(--fld);border-radius:14px;padding:8px 10px}
+.it label{flex:1;display:flex;gap:10px;align-items:center;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.it input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.done span{text-decoration:line-through;opacity:.55}
+.x{padding:2px 10px;border-radius:10px}
+.mut{color:var(--mut);margin:0;font-size:.92rem}
+.hg{display:grid;grid-template-columns:minmax(90px,1.4fr) repeat(7,1fr);gap:6px;align-items:center;font-size:.85rem}
+.hg b{text-align:center}
+.hg button{width:100%;height:34px;padding:0;border-radius:10px}
+.hg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.clk{font-size:clamp(3rem,8vw,4.2rem);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.bar{height:12px;border-radius:99px;background:var(--fld);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.gl{display:grid;gap:6px;background:var(--fld);border-radius:14px;padding:10px 12px}
+.gl div{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sr{position:absolute;left:-9999px}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}

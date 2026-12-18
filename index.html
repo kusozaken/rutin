@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rutin</title>
+<meta name="claude:search" content="Rutin: painel de organização pessoal em blocos coloridos, no estilo bento. Tem lista de tarefas, hábitos da semana, timer de foco, notas e metas com progresso. Navegação por abas no topo; os dados ficam salvos no navegador. Parecido com um planner ou dashboard pessoal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="inicio">
+<nav aria-label="Seções">
+<b class="lg">Rutin</b><a href="#inicio">Início</a><a href="#tarefas">Tarefas</a><a href="#habitos">Hábitos</a><a href="#foco">Foco</a><a href="#notas">Notas</a><a href="#metas">Metas</a>
+</nav>
+<main>
+<section class="b hi" data-v="inicio"><h1 id="sd"></h1><p id="dt"></p><p id="rs"></p></section>
+<section class="b t" data-v="inicio tarefas"><h2>Tarefas</h2>
+<form id="ft"><label class="sr" for="it">Nova tarefa</label><input type="text" id="it" placeholder="O que precisa fazer?" autocomplete="off"><button class="pri">Adicionar</button></form>
+<ul id="lt"></ul><p class="mut" id="ct"></p></section>
+<section class="b h" data-v="inicio habitos"><h2>Hábitos da semana</h2><div class="hg" id="hg"></div>
+<form id="fh"><label class="sr" for="ih">Novo hábito</label><input type="text" id="ih" placeholder="Novo hábito" autocomplete="off"><button>Adicionar</button></form></section>
+<section class="b f" data-v="inicio foco"><h2>Foco</h2><div class="clk" id="ck">25:00</div>
+<div class="row"><button class="pri" id="go">Iniciar</button><button id="rz">Zerar</button></div>
+<div class="row"><button data-m="25">25 min</button><button data-m="50">50 min</button><button data-m="5">Pausa 5</button></div></section>
+<section class="b n" data-v="inicio notas"><h2>Notas</h2><label class="sr" for="nt">Notas</label><textarea id="nt" placeholder="Escreva aqui. Salva sozinho."></textarea></section>
+<section class="b g" data-v="inicio metas"><h2>Metas</h2>
+<form id="fg"><label class="sr" for="ig">Nova meta</label><input type="text" id="ig" placeholder="Qual é a meta?" autocomplete="off"><button class="pri">Adicionar</button></form>
+<div id="lg" style="display:grid;gap:8px"></div></section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
